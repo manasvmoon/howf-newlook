@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f2f1ec;
+  --color-navy: #071a3d;
+  --color-navy-hover: #0e2a5f;
+  --color-navy-muted: #1b3158;
+  --color-brand: #1d54e8;
+  --color-brand-hover: #1644c0;
+  --color-brand-soft: #eef3fe;
+  --color-brand-border: #c7d8fc;
+  --color-ink: #071a3d;
+  --color-ink-secondary: #42526b;
+  --color-ink-muted: #607089;
+  --color-line: #e4e2da;
+  --color-line-strong: #cfc9bd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Subtle HOWF structural system grid backgrounds */
+.bg-system-grid {
+  background-image:
+    linear-gradient(to right, rgba(7, 26, 61, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 26, 61, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-system-dots {
+  background-image: radial-gradient(rgba(7, 26, 61, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-system-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes signal-flow {
+  0% {
+    stroke-dashoffset: 28;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-signal {
+  animation: signal-flow 1.8s linear infinite;
+}
+
+@keyframes soft-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: soft-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom accessible range slider */
+input[type="range"].howf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #e4e2da;
+  outline: none;
+}
+
+input[type="range"].howf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #1d54e8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(7, 26, 61, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].howf-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].howf-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #1d54e8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(7, 26, 61, 0.25);
+  cursor: pointer;
+}

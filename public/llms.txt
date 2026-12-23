@@ -1,0 +1,26 @@
+# House of Workflow
+
+> House of Workflow designs and builds custom websites, internal software, and AI automations that remove repetitive work and run reliably behind the scenes.
+
+## Location & Contact
+- Location: Pune, Maharashtra, India
+- Email: hello@houseofworkflow.com
+- Booking: https://cal.com/jay-mahajan-euwk62
+
+## Capabilities
+- Web Development (starting from ₹12,000, typically 2–4 weeks)
+- Custom Software & SaaS Development
+- Business Process Automation (starting from ₹15,000 one-time + optional ₹2,000/month care)
+- AI Agents with explicit permissions, confidence thresholds, and audit logs
+- CRM Engineering & GTM Engineering
+- Combined Website + Automation Bundle (starting from ₹22,000)
+
+## Primary Pages
+- Home: /
+- Services: /services
+- Work & Showcases: /work
+- Delivery Process: /process
+- About & Team: /about
+- Engineering Notes: /notes
+- AI Voice Demo: /demo
+- Contact: /contact
